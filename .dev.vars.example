@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local `wrangler dev`. Do NOT commit .dev.vars.
+# For production, set these with: wrangler secret put <NAME>
+
+WEBHOOK_URL="https://your-agent.example.com/inbound"
+WEBHOOK_TOKEN="replace-with-random-string"
+SEND_TOKEN="replace-with-random-string"

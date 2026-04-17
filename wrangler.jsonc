@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "cloudflare-email-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Restrict outbound to shaheed.fazal@ only.
+  // To add more recipients, use "allowed_destination_addresses" instead.
+  "send_email": [
+    {
+      "name": "SEND_EMAIL",
+      "destination_address": "shaheed.fazal@mylocalchemist.co.uk"
+    }
+  ],
+
+  // KV for email storage and thread caching.
+  "kv_namespaces": [
+    {
+      "binding": "THREADS",
+      "id": "dd43807b089b4a00bfe4f92745d4b106"
+    },
+    {
+      "binding": "EMAILS",
+      "id": "5cc5c9a2a9504609ad4f031fa289412d"
+    }
+  ],
+
+  // R2 for attachment storage.
+  "r2_buckets": [
+    {
+      "bucket_name": "email-attachments",
+      "binding": "ATTACHMENTS"
+    }
+  ],
+
+  "vars": {
+    "AGENT_ADDRESS": "shaheed.fazal@mylocalchemist.co.uk",
+    "FROM_ADDRESS": "mohamed.ayub@mylocalchemist.uk",
+    "FROM_NAME": "Mohamed Ayub"
+  }
+
+  // Secrets (set via `wrangler secret put <NAME>`):
+  //   WEBHOOK_URL    - where inbound email JSON is POSTed
+  //   WEBHOOK_TOKEN  - bearer token sent TO the webhook
+  //   SEND_TOKEN     - bearer token required ON /send requests
+}
